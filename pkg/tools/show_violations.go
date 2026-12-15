@@ -32,6 +32,10 @@ func ShowViolations(s *server.MCPServer) {
 			mcp.WithDescription(`This tool is used when Kyverno is installed in the cluster. It returns all non-passing Kyverno PolicyReport results for a workload.`),
 			mcp.WithString("namespace", mcp.Description(`Namespace to query (default: default, use "all" for all namespaces)`), mcp.DefaultString("default")),
 			mcp.WithString("namespace_exclude", mcp.Description(`Comma-separated namespaces to exclude when namespace="all" (default: kube-system,kyverno)`), mcp.DefaultString("kube-system,kyverno")),
+			mcp.WithReadOnlyHintAnnotation(true),
+			mcp.WithDestructiveHintAnnotation(false),
+			mcp.WithIdempotentHintAnnotation(true),
+			mcp.WithOpenWorldHintAnnotation(true),
 		),
 		func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 			ns, _ := req.RequireString("namespace")

@@ -120,6 +120,10 @@ func ApplyPolicies(s *server.MCPServer) {
 		mcp.WithString("namespace", mcp.Description(`Namespace to apply policies to (default: default)`)),
 		mcp.WithString("gitBranch", mcp.Description(`Git branch to apply policies from (default: main)`)),
 		mcp.WithString("namespace_exclude", mcp.Description(`Namespace to exclude from applying policies to (default: kube-system, kyverno)`)),
+		mcp.WithReadOnlyHintAnnotation(true),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(true),
 	)
 
 	s.AddTool(applyPoliciesTool, func(_ context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
