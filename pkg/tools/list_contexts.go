@@ -28,6 +28,10 @@ func ListContexts(s *server.MCPServer) {
 	klog.InfoS("Registering tool: list_contexts")
 	s.AddTool(mcp.NewTool("list_contexts",
 		mcp.WithDescription("List all available Kubernetes contexts"),
+		mcp.WithReadOnlyHintAnnotation(true),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	), func(_ context.Context, _ mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		klog.InfoS("Tool 'list_contexts' invoked.")
 		// Load the Kubernetes configuration from the specified kubeconfig or default location

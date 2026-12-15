@@ -21,6 +21,10 @@ func Help(s *server.MCPServer) {
 		"help",
 		mcp.WithDescription(`Get Kyverno documentation for installation and troubleshooting`),
 		mcp.WithString("topic", mcp.Description(`Topic of documentation to get between installation and troubleshooting Kyverno environment`), mcp.Required()),
+		mcp.WithReadOnlyHintAnnotation(true),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	)
 
 	s.AddTool(docTool, func(_ context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {

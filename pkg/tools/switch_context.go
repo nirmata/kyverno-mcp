@@ -21,6 +21,10 @@ func SwitchContext(s *server.MCPServer) {
 			mcp.Description("Name of the context to switch to"),
 			mcp.Required(),
 		),
+		mcp.WithReadOnlyHintAnnotation(false),
+		mcp.WithDestructiveHintAnnotation(false),
+		mcp.WithIdempotentHintAnnotation(true),
+		mcp.WithOpenWorldHintAnnotation(false),
 	), func(_ context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		// Get the context parameter
 		contextName, err := request.RequireString("context")
